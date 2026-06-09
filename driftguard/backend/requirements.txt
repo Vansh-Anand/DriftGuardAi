@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+python-dotenv
+sentence-transformers
+qdrant-client
+scikit-learn
+umap-learn
+pandas
+ragas
+langchain-google-genai
+datasets

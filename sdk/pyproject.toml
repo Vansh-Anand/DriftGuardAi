@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "driftguard-sdk"
+version = "0.1.0"
+description = "Python SDK for DriftGuard – AI Behavioral Drift Monitoring"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = ["llmops", "ai", "observability", "drift", "monitoring", "rag"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+
+# requests is optional – we fall back to stdlib urllib
+dependencies = []
+
+[project.optional-dependencies]
+requests = ["requests>=2.28"]
+
+[project.urls]
+Homepage = "https://github.com/yourname/driftguard"
+"Bug Tracker" = "https://github.com/yourname/driftguard/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["driftguard*"]
