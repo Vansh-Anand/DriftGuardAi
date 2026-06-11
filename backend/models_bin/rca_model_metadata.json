@@ -1,0 +1,6 @@
+{
+    "training_mode": "SYNTHETIC_BOOTSTRAP",
+    "real_sample_count": 0,
+    "model_version": "RCA-v1.0",
+    "last_retrained_at": "2026-06-09T18:56:37.324839+00:00"
+}
