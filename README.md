@@ -18,8 +18,6 @@ A modern, full-stack AI observability platform built with FastAPI, React, Qdrant
 ## DriftGuard
 A platform for monitoring, evaluating, and self-healing Retrieval-Augmented Generation (RAG) applications built with Python, React, and HuggingFace models.
 
-🚀 **Live Demo:** [Add your demo link here]
-
 A modern AI observability platform built using FastAPI, React, UMAP, HDBSCAN, and Sentence Transformers.
 
 ## ✨ Features
