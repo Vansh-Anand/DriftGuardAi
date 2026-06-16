@@ -1,112 +1,156 @@
-# 🛡️ DriftGuard AI 
-### The Open-Source Reliability & Observability Platform for RAG Systems
+<div align="center">
+  <h1>🛡️ DriftGuard AI - RAG Observability Platform</h1>
+</div>
 
-DriftGuard is an advanced AI observability platform designed to monitor, evaluate, and self-heal Retrieval-Augmented Generation (RAG) applications. It goes beyond simple prompt logging by mathematically fingerprinting AI behavior, clustering unseen topics, and automatically detecting and remediating statistical drift in production.
+<div align="center">
 
-![DriftGuard UI](./frontend/public/vite.svg) *A modern, dark-mode command center built with React & Tailwind.*
+![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![Qdrant](https://img.shields.io/badge/Qdrant-000000?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)
 
----
+</div>
 
-## 🌟 Key Features
+A modern, full-stack AI observability platform built with FastAPI, React, Qdrant, and PostgreSQL, featuring real-time drift detection, semantic clustering, and autonomous root cause analysis.
 
-### 1. 🧠 Embedding Intelligence (Qdrant & SentenceTransformers)
-Every user query and AI response is converted into high-dimensional vectors using `all-MiniLM-L6-v2`. These embeddings are stored in a **Qdrant Vector Database**, allowing DriftGuard to instantly recall semantically similar historical traces.
+## DriftGuard
+A platform for monitoring, evaluating, and self-healing Retrieval-Augmented Generation (RAG) applications built with Python, React, and HuggingFace models.
 
-### 2. 🌌 Unsupervised Behavioral Clustering (UMAP + HDBSCAN)
-Instead of relying on manual tags, DriftGuard applies **UMAP** dimensionality reduction and **HDBSCAN** clustering to your production traffic. It automatically discovers emergent behavioral segments (e.g., "Pricing Inquiries", "Authentication Issues", "Outliers") entirely unsupervised.
+🚀 **Live Demo:** [Add your demo link here]
 
-### 3. ⚖️ LLM-as-a-Judge Evaluation (RAGAS)
-DriftGuard continuously evaluates your traces using the **RAGAS framework** against an LLM Judge (e.g., GPT-4 / Gemini). It calculates precision metrics without needing human-labeled ground truth:
-- **Faithfulness:** Did the AI hallucinate?
-- **Answer Relevance:** Did the AI actually answer the user's question?
-- **Context Precision:** Was the retrieved context useful?
+A modern AI observability platform built using FastAPI, React, UMAP, HDBSCAN, and Sentence Transformers.
 
-### 4. 🧬 Behavioral DNA Fingerprinting
-DriftGuard takes the evaluation metrics and compiles them into a 5-dimensional signature known as "Behavioral DNA". This creates an absolute mathematical baseline for how your RAG system *should* behave.
+## ✨ Features
 
-### 5. 📉 Statistical Drift Detection
-Using rolling averages and Z-Score thresholding, DriftGuard constantly monitors your Behavioral DNA. If your system's Faithfulness suddenly drops by 2 standard deviations, DriftGuard triggers a high-severity alert.
+📊 **Behavioral DNA & Anomaly Detection**
+- Mathematically fingerprint AI behavior without ground truth labels
+- Time-Series Aggregation & Anomaly Detection
+- Detect high severity anomalies with dynamic thresholds
+- Real-time visualizations using Recharts
+- Evaluates Faithfulness, Answer Relevance, and Context Precision
 
-### 6. 🔍 Root Cause Attribution
-When drift occurs, the Root Cause Engine analyzes metadata changes. If the model remained the same but the Prompt version changed, it attributes the degradation to "Prompt Drift" with a statistical confidence score.
+🔍 **Semantic Drift & Root Cause Engine**
+- NLI-based LLM-as-a-Judge contradiction engine
+- Deterministic and XGBoost ML decision trees for Root Cause attribution
+- Configuration Drift Scoring independent of behavioral output
+- High-dimensional vector semantic similarity comparison
 
-### 7. 💡 AI-Assisted Remediation
-DriftGuard doesn't just tell you something broke; it tells you how to fix it. The Recommendation Engine maps the Root Cause to actionable engineering prescriptions (e.g., "Rollback to Prompt v2" or "Increase Retriever Top-K parameter").
+🧩 **Clustering & Validation Lab**
+- Density-Based Clustering (HDBSCAN) for unsupervised topic discovery
+- Dimensionality Reduction (UMAP) for visual topic exploration
+- Exponential Backoff & Retry Logic for rate-limits
+- Synthetic Bootstrap Hooks for continuous model retraining
+- Dynamic Thresholding & Cluster Status engine
 
----
+🔐 **Secure & Robust Architecture**
+- Dynamic multi-provider factory (Groq, Anthropic, OpenAI, Gemini, Ollama)
+- Immutable audit log of all experiments with data quality filtering
+- Soft-deletion of dev/test records protecting production metrics
+- K-Nearest Neighbors (KNN) Vector Similarity Search across millions of logs
 
-## 🛠️ Architecture & Tech Stack
+## 🛠️ Tech Stack
 
-### Frontend (Command Center)
-- **Framework:** React 18 + Vite
-- **Styling:** Tailwind CSS + Lucide Icons
-- **Data Visualization:** Recharts (Area Charts, Radar Charts)
-- **Routing:** React Router
+**Frontend**
+- **React 18 & Vite** - Modern React framework with rapid build tooling
+- **Tailwind CSS** - Utility-first CSS framework for styling
+- **Recharts** - Data visualization for anomaly and metric dashboards
+- **React Router v6** - Robust navigation and page routing
 
-### Backend (Data & ML Pipeline)
-- **Framework:** FastAPI (Python)
-- **Database (Relational):** 
-  - **Development:** SQLite
-  - **Production:** PostgreSQL (via SQLAlchemy & Alembic)
-- **Database (Vector):** Qdrant (Stores semantic embeddings)
-- **Machine Learning:** 
-  - `sentence-transformers` (all-MiniLM-L6-v2)
-  - `scikit-learn` (HDBSCAN)
-  - `umap-learn`
-- **Evaluation:** `ragas` + `langchain`
+**Backend & Database**
+- **FastAPI (Python)** - Asynchronous, high-performance API endpoints
+- **PostgreSQL & SQLite** - Relational data persistence with SQLAlchemy ORM
+- **Qdrant** - Vector Database for high-dimensional semantic embeddings
+- **Sentence-Transformers** - Structural semantic embeddings
 
----
+**Machine Learning & Development Tools**
+- **scikit-learn & xgboost** - ML fallback Root Cause Analysis engine
+- **umap-learn & hdbscan** - Non-linear dimensionality reduction and density clustering
+- **Alembic** - Database migration management
+- **HuggingFace** - Open-source ML models (e.g. DeBERTa NLI)
 
 ## 🚀 Getting Started
 
-### 1. Clone the Repository
+### Prerequisites
+- Python 3.10+
+- Node.js 18+
+- Docker (for Qdrant vector DB)
+- LLM API Keys (Gemini, OpenAI, Groq, etc.)
+
+### Installation
+Clone the repository:
 ```bash
 git clone https://github.com/yourusername/driftguard.git
 cd driftguard
 ```
 
-### 2. Start the Vector Database (Qdrant)
-Ensure you have Docker installed, then spin up Qdrant:
+Start the Vector Database (Qdrant):
 ```bash
 docker run -p 6333:6333 -p 6334:6334 \
     -v $(pwd)/qdrant_storage:/qdrant/storage:z \
     qdrant/qdrant
 ```
 
-### 3. Setup the Backend (FastAPI)
+Setup Backend (FastAPI):
 ```bash
 cd backend
 python -m venv venv
-source venv/bin/activate  # On Windows use: venv\Scripts\activate
-
-# Install dependencies
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
+```
 
-# Setup Environment Variables (.env)
-echo "QDRANT_URL=http://localhost:6333" > .env
-echo "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/driftguard" >> .env
-# For local development without PostgreSQL, use:
-# echo "DATABASE_URL=sqlite:///./driftguard.db" >> .env
-echo "GEMINI_API_KEY=your_api_key_here" >> .env
+Environment Configuration:
+Create a `.env` file in the `backend` directory:
+```env
+QDRANT_URL=http://localhost:6333
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/driftguard
+# For SQLite use: DATABASE_URL=sqlite:///./driftguard.db
+GEMINI_API_KEY=your_gemini_api_key
+```
 
-# Run the Demo Data Generator
+Run the Demo Data Generator & Start Server:
+```bash
 python scripts/generate_demo_data.py
-
-# Start the API Server
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 4. Setup the Frontend (React)
+Setup Frontend:
 ```bash
 cd ../frontend
 npm install
 npm run dev
 ```
+Open your browser and navigate to `http://localhost:5173`.
 
-The Command Center will be available at `http://localhost:5173`.
+## 🔧 Available Scripts
 
----
+**Backend:**
+- `uvicorn app.main:app --reload` - Start the API server
+- `alembic upgrade head` - Run DB migrations
+- `python scripts/generate_demo_data.py` - Seed test data
 
-## 👨‍💻 Developed By
-**Vansh Anand**  
-An advanced demonstration of MLOps, LLMOps, and Full-Stack Engineering capabilities.
+**Frontend:**
+- `npm run dev` - Start React dev server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build locally
+
+## 🌟 Key Components
+
+**DriftLab.jsx**
+- Manages LLM-as-a-judge comparison interface
+- Calculates semantic drift and contradiction scores
+- Uncovers configuration drift discrepancies visually
+
+**ValidationLab.jsx**
+- Bulk executes dataset evaluations with intelligent rate-limit backoff
+- Generates synthetic bootstrapped training data for the RCA model
+- Determines overall platform risk score
+
+**Clusters.jsx**
+- Explores massive Qdrant datasets via UMAP 2D projection
+- Autonomously assigns emergent topics to traces using HDBSCAN
+
+**Built by Vansh Anand**
+
+Transform your RAG applications with DriftGuard - Where reliability meets production observability.
